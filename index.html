@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张钰婷 | 社会学研习录</title>
+    <style>
+        /* ========== 英伦风配色变量 ========== */
+        :root {
+            --navy-dark: #1a2332;        /* 深海军蓝 - 主色 */
+            --navy-light: #2c3e50;       /* 浅海军蓝 */
+            --burgundy: #722f37;         /* 酒红色 - 强调色 */
+            --forest-green: #2d4a3e;     /* 森林绿 */
+            --cream: #f5f1e8;            /* 奶油白 - 背景 */
+            --warm-white: #faf8f5;       /* 暖白色 */
+            --gold: #c9a961;             /* 复古金 - 点缀 */
+            --charcoal: #3d3d3d;         /* 炭灰色 - 文字 */
+            --slate: #6b7280;            /* 岩灰色 - 次要文字 */
+            --border-color: #d4c9b8;     /* 边框色 */
+        }
+
+        /* ========== 基础设置 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Georgia", "Times New Roman", "Songti SC", "SimSun", serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 2;
+            font-size: 16px;
+            background-image: 
+                linear-gradient(rgba(245, 241, 232, 0.95), rgba(245, 241, 232, 0.95)),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a961' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        a {
+            color: var(--burgundy);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--navy-dark);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* ========== 主容器 ========== */
+        .wrapper {
+            max-width: 960px;
+            margin: 40px auto;
+            background: var(--warm-white);
+            box-shadow: 
+                0 0 0 1px var(--border-color),
+                0 20px 60px rgba(26, 35, 50, 0.15);
+            position: relative;
+        }
+
+        .wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--navy-dark), var(--burgundy), var(--forest-green));
+        }
+
+        /* ========== 页眉 ========== */
+        header {
+            text-align: center;
+            padding: 100px 60px 80px;
+            position: relative;
+            background: linear-gradient(180deg, var(--warm-white) 0%, var(--cream) 100%);
+        }
+
+        .header-badge {
+            display: inline-block;
+            font-family: "Helvetica Neue", "Arial", sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 8px 20px;
+            margin-bottom: 30px;
+        }
+
+        .name {
+            font-size: 4rem;
+            font-weight: 400;
+            letter-spacing: 12px;
+            color: var(--navy-dark);
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .name-zh {
+            font-size: 2.5rem;
+            letter-spacing: 8px;
+            color: var(--burgundy);
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--slate);
+            font-style: italic;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .university {
+            font-family: "Helvetica Neue", "Arial", sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: var(--navy-light);
+            text-transform: uppercase;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            display: inline-block;
+        }
+
+        .class-year {
+            font-family: "Helvetica Neue", "Arial", sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-top: 8px;
+        }
+
+        /* ========== 装饰线 ========== */
+        .ornament {
+            text-align: center;
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin: 50px 0;
+            letter-spacing: 10px;
+        }
+
+        /* ========== 导航 ========== */
+        nav {
+            display: flex;
+            justify-content: center;
+            padding: 0 0 40px;
+            border-bottom: 1px solid var(--border-color);
+            margin: 0 60px;
+        }
+
+        nav a {
+            margin: 0 30px;
+            font-family: "Helvetica Neue", "Arial", sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--navy-dark);
+            position: relative;
+            padding: 15px 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--burgundy);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ========== 内容区域 ========== */
+        main {
+            padding: 80px 100px;
+        }
+
+        section {
+            margin-bottom: 100px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-num {
+            font-family: "Helvetica Neue", "Arial", sans-serif;
+            font-size: 0.65rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+            margin-right: 25px;
+            background: var(--navy-dark);
+            padding: 8px 15px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 400;
+            letter-spacing: 6px;
+            color: var(--navy-dark);
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-color), transparent);
+            margin-left: 30px;
+        }
+
+        p {
+            margin-bottom: 28px;
+            text-align: justify;
+            color: var(--charcoal);
+            font-size: 1.05rem;
+        }
+
+        .lead {
+            font-size: 1.15rem;
+            color: var(--navy-light);
+            line-height: 2.2;
+        }
+
+        /* ========== 引用块 ========== */
+        blockquote {
+            border-left: 4px solid var(--burgundy);
+            margin: 50px 0;
+            padding: 30px 40px;
+            background: linear-gradient(135deg, var(--warm-white) 0%, rgba(245, 241, 232, 0.5) 100%);
+            font-style: italic;
+            color: var(--navy-light);
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        blockquote::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.3;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        blockquote cite {
+            display: block;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--burgundy);
+            font-style: normal;
+            letter-spacing: 2px;
+            font-family: "Helvetica Neue", "Arial", sans-serif;
+        }
+
+        /* ========== 书籍卡片 ========== */
+        .books-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .book-card {
+            border: 1px solid var(--border-color);
+            padding: 40px 30px;
+            background: var(--warm-white);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: var(--burgundy);
+            transition: height 0.4s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(26, 35, 50, 0.12);
+            border-color: var(--gold);
+        }
+
+        .book-card:hover::before {
+            height: 100%;
+        }
+
+        .book-num {
+            font-family: "Helvetica Neue", "Arial", sans-serif;
+            font-size: 0.6rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .book-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            color: var(--navy-dark);
+            line-height: 1.5;
+        }
+
+        .book-author {
+            font-size: 0.8rem;
+            color: var(--burgundy);
+            margin-bottom: 25px;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .book-desc {
+            font-size: 0.9rem;
+            color: var(--slate);
+            line-height: 2;
+            text-indent: 0;
+        }
+
+        /* ========== 高亮文字 ========== */
+        .highlight {
+            color: var(--burgundy);
+            font-weight: 500;
+        }
+
+        /* ========== 页脚 ========== */
+        footer {
+            text-align: center;
+            padding: 70px 60px;
+            background: var(--navy-dark);
+            color: var(--cream);
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--burgundy), var(--forest-green));
+        }
+
+        .contact-label {
+            font-family: "Helvetica Neue", "Arial", sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .contact-email {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .contact-email a {
+            color: var(--cream);
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 3px;
+        }
+
+        .contact-email a:hover {
+            color: var(--gold);
+            border-bottom-color: var(--cream);
+        }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: rgba(245, 241, 232, 0.6);
+            font-family: "Helvetica Neue", "Arial", sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 0.7rem;
+            color: var(--gold);
+            font-style: italic;
+            margin-top: 15px;
+            letter-spacing: 2px;
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 1024px) {
+            main { padding: 60px 60px; }
+            .books-section { gap: 25px; }
+        }
+
+        @media (max-width: 768px) {
+            .wrapper { margin: 0; }
+            .name { font-size: 2.8rem; letter-spacing: 6px; }
+            .name-zh { font-size: 1.8rem; letter-spacing: 4px; }
+            main { padding: 50px 30px; }
+            .books-section { grid-template-columns: 1fr; }
+            nav { margin: 0 30px; }
+            nav a { margin: 0 15px; font-size: 0.65rem; }
+            header { padding: 60px 30px 50px; }
+            .section-title { font-size: 1.5rem; letter-spacing: 3px; }
+        }
+
+        /* ========== 打印样式 ========== */
+        @media print {
+            .wrapper { box-shadow: none; margin: 0; }
+            nav { display: none; }
+            header { background: none; }
+            footer { background: #f5f5f5; color: #333; }
+            a { text-decoration: none; color: #333; }
+            .book-card { break-inside: avoid; }
+        }
+
+        /* ========== 动画 ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .book-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .book-card:nth-child(1) { animation-delay: 0.1s; }
+        .book-card:nth-child(2) { animation-delay: 0.2s; }
+        .book-card:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- 页眉 -->
+        <header>
+            <span class="header-badge">Personal Portfolio</span>
+            <h1 class="name">ZHANG YUTING</h1>
+            <h2 class="name-zh">张钰婷</h2>
+            <p class="subtitle">理性 · 客观 · 包容 —— 用社会学视角解读世界</p>
+            <div class="university">
+                Wuhan University · School of Sociology
+                <div class="class-year">Class of 2023</div>
+            </div>
+        </header>
+
+        <!-- 导航 -->
+        <nav>
+            <a href="#about">关于</a>
+            <a href="#reading">经典研读</a>
+            <a href="#practice">实践信念</a>
+            <a href="#contact">联系</a>
+        </nav>
+
+        <!-- 主内容 -->
+        <main>
+            <!-- 关于我 -->
+            <section id="about">
+                <div class="section-header">
+                    <span class="section-num">CHAPTER 01</span>
+                    <h2 class="section-title">关于我</h2>
+                </div>
+                <p class="lead">
+                    我是<span class="highlight">张钰婷</span>，武汉大学社会学专业<span class="highlight">2023级</span>本科生。自踏入社会学领域以来，我始终以严谨的态度深耕专业知识，以热忱的心态探索社会本质。
+                </p>
+                <p>
+                    在课堂学习、经典研读与实践观察中，我不断完善自身的知识体系，培养社会学核心素养。这段学术旅程让我逐渐形成了<span class="highlight">理性、客观、包容</span>的思维方式，也更加坚定了用社会学视角解读世界、关照现实的信念。
+                </p>
+                <blockquote>
+                    社会学不仅是一门充满智慧的学科，更是一种看见他人、理解社会、反思自我的生活方式。它让我学会尊重多元、包容差异，也让我坚定了未来继续深耕社会学领域的决心。
+                    <cite>—— 我的学术信念</cite>
+                </blockquote>
+            </section>
+
+            <div class="ornament">❦ ❦ ❦</div>
+
+            <!-- 经典研读 -->
+            <section id="reading">
+                <div class="section-header">
+                    <span class="section-num">CHAPTER 02</span>
+                    <h2 class="section-title">经典研读</h2>
+                </div>
+                <p>
+                    在专业学习的过程中，我始终将经典著作研读作为提升理论功底的核心途径。系统阅读了大量社会学、政治学与经济学相关经典书籍，其中三部著作对我的学术认知与思维成长产生了深远影响，成为我理解社会运行逻辑的核心理论支撑。
+                </p>
+
+                <div class="books-section">
+                    <article class="book-card">
+                        <p class="book-num">Volume I</p>
+                        <h3 class="book-title">新教伦理与资本主义精神</h3>
+                        <p class="book-author">Max Weber · 马克斯·韦伯</p>
+                        <p class="book-desc">
+                            深入思考文化价值观对社会发展、人类行为选择的隐性驱动作用。理解现代资本主义的精神内核与新教伦理中的禁欲主义、理性主义密不可分，学会从<span class="highlight">"文化—社会—经济"</span>的联动视角分析社会现象的深层根源。
+                        </p>
+                    </article>
+
+                    <article class="book-card">
+                        <p class="book-num">Volume II</p>
+                        <h3 class="book-title">社会分工论</h3>
+                        <p class="book-author">Émile Durkheim · 埃米尔·涂尔干</p>
+                        <p class="book-desc">
+                            对<span class="highlight">"社会秩序"</span>与<span class="highlight">"人际联结"</span>有了更清晰的认知。机械团结与有机团结的区分，剖析了社会从传统到现代的演变逻辑。开始关注分工背后的社会公平、个体异化等现实问题。
+                        </p>
+                    </article>
+
+                    <article class="book-card">
+                        <p class="book-num">Volume III</p>
+                        <h3 class="book-title">资本论</h3>
+                        <p class="book-author">Karl Marx · 卡尔·马克思</p>
+                        <p class="book-desc">
+                            深入理解商品、货币、资本的本质，读懂资本主义生产方式的运行规律。培养批判思维与现实关怀，更加关注社会中的弱势群体，思考如何通过学术探索为社会公平与进步贡献力量。
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <div class="ornament">❦ ❦ ❦</div>
+
+            <!-- 实践与信念 -->
+            <section id="practice">
+                <div class="section-header">
+                    <span class="section-num">CHAPTER 03</span>
+                    <h2 class="section-title">实践与信念</h2>
+                </div>
+                <p>
+                    除了经典研读，我也注重将理论知识与实践结合。积极参与课堂讨论、社会调研等活动，尝试用所学理论分析校园现象、社会热点，在实践中检验理论、深化认知。
+                </p>
+                <p>
+                    作为一名社会学专业的学生，我始终相信学术探索应当服务于现实关怀。我坚定了未来继续深耕社会学领域的决心——<span class="highlight">深耕学术、践行实践</span>，用专业力量解读社会、传递温度。
+                </p>
+                <blockquote>
+                    看见他人 · 理解社会 · 反思自我
+                    <cite>—— 我的社会学之路</cite>
+                </blockquote>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer id="contact">
+            <p class="contact-label">Get In Touch</p>
+            <p class="contact-email">
+                📧 <a href="mailto:341587516@qq.com">341587516@qq.com</a>
+            </p>
+            <p class="copyright">
+                © 2026 张钰婷 | 武汉大学社会学系 | Class of 2023
+            </p>
+            <p class="tagline">
+                Designed with Sociological Imagination
+            </p>
+        </footer>
+    </div>
+
+    <!-- 平滑滚动脚本 -->
+    <script>
+        // 导航平滑滚动
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 书籍卡片入场动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const bookCards = document.querySelectorAll('.book-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            bookCards.forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
